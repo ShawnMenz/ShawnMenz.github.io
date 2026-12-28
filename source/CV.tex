@@ -1,0 +1,62 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in,top=0.63in,bottom=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgpagella}
+\usepackage{tgheros}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{193B50}
+\definecolor{link}{HTML}{155C83}
+\usepackage[colorlinks=true,urlcolor=link,pdfauthor={Zexuan Meng},pdftitle={Zexuan Meng - Curriculum Vitae}]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\newcommand{\heading}[1]{\par\vspace{12pt}{\large\color{navy}\textbf{#1}}\par\vspace{1pt}{\color{navy!34}\hrule}\vspace{5pt}}
+\newcommand{\row}[2]{\textbf{#1}\hfill{\small\sffamily #2}\par}
+\newcommand{\gap}{\par\vspace{5pt}}
+\begin{document}
+{\fontsize{24}{27}\selectfont\color{navy}Zexuan (Shawn) Meng}\hfill{\small\sffamily Curriculum vitae\quad December 2026}\par
+\vspace{4pt}
+{\sffamily \href{mailto:ZexuanMeng@my.unt.edu}{ZexuanMeng@my.unt.edu} \quad
+\href{https://shawnmenz.github.io/}{shawnmenz.github.io} \quad
+\href{https://scholar.google.com/citations?user=C9Yp0SYAAAAJ}{Google Scholar} \quad
+\href{https://github.com/ShawnMenz}{GitHub} \quad
+\href{https://www.linkedin.com/in/zexuan-meng/}{LinkedIn}}\par
+\heading{Education}
+\row{University of North Texas}{2023 -- present}
+PhD Candidate in \href{https://informationscience.unt.edu/index.html}{Information Science}, Data Science concentration\par
+Advised by \href{https://comersha.github.io/}{Kewei Sha} and \href{https://yunhefeng.me/}{Yunhe Feng}
+\gap
+\row{Northeastern University}{2021 -- 2023}
+MS in Electrical and Computer Engineering
+\gap
+\row{Wuhan University of Science and Technology}{2017 -- 2021}
+BS in Software Engineering
+\heading{Research experience}
+\row{Graduate Research Assistant, University of North Texas}{2023 -- present}
+Secure, Reliable, Intelligent Systems Lab and Responsible AI Lab
+\gap
+\textbf{RGB-thermal video segmentation.} I built a benchmark and annotation pipeline for locating objects described in natural language across paired visible and thermal video. I study when thermal cues improve segmentation in low light.
+\gap
+\textbf{Medical image analysis.} I investigate whether a single model can segment blood vessels across retinal photography, optical coherence tomography angiography and coronary angiography without a prompt.
+\gap
+\textbf{RGB-D scene understanding.} I helped design the RGBD20K labeling protocol, annotated and reviewed 15,000 images, and revisited segmentation labels in the SUN RGB-D test set.
+\heading{Selected publications and preprints}
+Shaohua Dong*, \textbf{Zexuan Meng}*, Haiyan Sun, Bing Fan, Cuicui Zhang, Dylan Joseph, Kewei Sha, Yunhe Feng, and Heng Fan.
+\href{https://arxiv.org/abs/2609.29028}{RGBD20K: A Large-Scale Benchmark for RGB-D Semantic Segmentation.} \emph{arXiv preprint}, 2026. * Equal contribution.
+\gap
+Samantha Gallardo, Omieibi Pollyn, \textbf{Zexuan Meng}, Kewei Sha, and Clifford Whitworth.
+\href{https://doi.org/10.1145/3805696.3847300}{Vulnerabilities of ROS 2 Communication in Autonomous Vehicle Systems.} \emph{ACM/IEEE JCDL}, 2026.
+\gap
+Yunhe Feng, \textbf{Zexuan Meng}, Colton Clemmer, Heng Fan, and Yan Huang.
+\href{https://doi.org/10.1145/3589132.3625654}{Data and Resources Paper: A Multi-granularity Decade-Long Geo-Tagged Twitter Dataset for Spatial Computing.} \emph{ACM SIGSPATIAL}, 2023.
+\heading{Research software}
+\href{https://github.com/ShawnMenz/CutiePlus}{\textbf{CutiePlus.}} I extended Cutie to support RGB-thermal video annotation, mask correction, review, and collaborative labeling on a shared GPU.
+\heading{Teaching and service}
+\row{Teaching Assistant, University of North Texas}{2023 -- present}
+\row{Lecturer, UNT data science and AI summer camps}{Summers 2025 and 2026}
+\gap
+\textbf{External reviewer.} AAAI, The Web Conference, CIKM, WACV, ICPR, and \emph{Pattern Recognition}.
+\end{document}

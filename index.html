@@ -1,124 +1,193 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-	<meta name="generator" content="Hugo 0.120.3">
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="robots" content="noodp" />
-        <title>Shawn&#39;s Homepage</title><meta name="Description" content="Learn and Note"><meta property="og:title" content="Shawn&#39;s Homepage" />
-<meta property="og:description" content="Learn and Note" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://shawnmenz.github.io/" /><meta property="og:site_name" content="Shawn&#39;s Homepage" />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Zexuan Meng">
+  <link rel="icon" href="assets/zm.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+  <title>Zexuan Meng · University of North Texas</title>
+  <meta name="description" content="Zexuan Meng, PhD Candidate in the Department of Information Science at the University of North Texas. Research in computer vision and medical image analysis.">
+  <link rel="canonical" href="https://shawnmenz.github.io/">
+  <meta property="og:title" content="Zexuan Meng · University of North Texas">
+  <meta property="og:image" content="https://shawnmenz.github.io/img/avatar.jpg">
+  <meta property="og:url" content="https://shawnmenz.github.io/">
+  <meta property="og:type" content="profile">
+</head>
+<body id="top">
+  <a class="skip" href="#about">Skip to content</a>
+  <div class="layout">
+    <nav class="navigation" aria-label="Main">
+      <a href="#about" aria-current="location">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="blog/index.html">Blog</a>
+      <button type="button" class="theme" aria-label="Switch color scheme" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
+      </button>
+    </nav>
+    <aside class="profile" aria-label="Profile">
+      <img class="portrait" src="img/avatar.jpg" alt="Zexuan Meng" width="158" height="158" fetchpriority="high">
+      <div class="identity">
+        <h1>Zexuan Meng</h1>
+        <p>PhD Candidate<br>
+          <a href="https://informationscience.unt.edu/index.html">Department of Information Science</a><br>
+          <a href="https://www.unt.edu/">University of North Texas</a>
+        </p>
+      </div>
+      <ul class="contacts" aria-label="Contact and profiles">
+        <li><a href="mailto:ZexuanMeng@my.unt.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>ZexuanMeng@my.unt.edu</span></a></li>
+        <li><a href="https://scholar.google.com/citations?user=C9Yp0SYAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-6 11 6-11 6zM5 12v5c4 3 10 3 14 0v-5m3-2v6"/></svg>Google Scholar</a></li>
+        <li><a href="https://github.com/ShawnMenz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.6c-3.7.9-4-1.8-5.4-2.1M15 21v-4.4c0-1-.3-1.6-.8-2 3.4-.4 6.1-1.6 6.1-6 0-1.4-.5-2.5-1.4-3.4.2-.8.2-2.1-.2-3.2-1.6 0-3 .8-4 1.5a13 13 0 0 0-5.4 0C8.2 2.8 6.8 2 5.3 2c-.5 1.1-.5 2.4-.2 3.2A5 5 0 0 0 3.7 8.6c0 4.4 2.7 5.6 6.1 6-.5.5-.8 1.3-.8 2.1v1.2"/></svg>GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/zexuan-meng/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m4-7v7m0-4a3 3 0 0 1 6 0v4M7 7h.1" stroke-width="2.1"/></svg>LinkedIn</a></li>
+        <li><a href="CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5"/></svg>Curriculum vitae <span class="format">PDF</span></a></li>
+      </ul>
+    </aside>
+    <main>
+      <section id="about">
+        <h2>About</h2>
+        <p>
+          Zexuan (Shawn) Meng is a <strong>PhD Candidate in Information Science</strong> at the <a href="https://www.unt.edu/">University of North Texas (UNT)</a> in Denton, Texas.
+          He is advised by <a href="https://comersha.github.io/">Dr. Kewei Sha</a> in the <a href="https://datascience.unt.edu/">Department of Data Science</a> and co-advised by <a href="https://yunhefeng.me/">Dr. Yunhe Feng</a> in the <a href="https://engineering.unt.edu/cse/">Department of Computer Science and Engineering</a>.
+          He is a member of UNT’s <a href="https://www.srislab.org/">Secure, Reliable, Intelligent Systems (SRIS) Lab</a> and <a href="https://yunhefeng.me/lab/">Responsible AI Lab</a> and expects to graduate in <strong>May 2028</strong>.
+        </p>
+        <p>
+          His research focuses on <strong>computer vision</strong> and <strong>medical image analysis</strong>.
+          He studies how to combine RGB and thermal video to track and segment objects described in natural language, particularly in low light.
+          He also investigates how a single model can segment blood vessels across retinal photographs, OCT angiograms, and coronary angiograms.
+        </p>
+      </section>
 
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Shawn&#39;s Homepage"/>
-<meta name="twitter:description" content="Learn and Note"/>
-<meta name="application-name" content="My cool site">
-<meta name="apple-mobile-web-app-title" content="My cool site"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/img/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://shawnmenz.github.io/" /><link rel="alternate" href="/index.xml" type="application/rss+xml" title="Shawn&#39;s Homepage">
-    <link rel="feed" href="/index.xml" type="application/rss+xml" title="Shawn&#39;s Homepage"><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
-    {
-        "@context": "http://schema.org",
-        "@type": "WebSite",
-        "url": "https:\/\/shawnmenz.github.io\/","inLanguage": "en","author": {
-                "@type": "Person",
-                "name": "Zexuan Meng"
-            },"description": "Learn and Note","name": "Shawn's Homepage"
-    }
-    </script></head>
-    <body data-header-desktop="fixed" data-header-mobile="auto"><script type="text/javascript">(window.localStorage && localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('theme', 'dark');</script>
+      <section id="news">
+        <h2>News</h2>
+        <dl id="news-list">
+          <dt><time datetime="2026-12">Dec 2026</time><span class="news-category" role="img" aria-label="Conference service" title="Conference service">🤝</span></dt>
+          <dd>
+            I volunteered at <a href="https://ieeebibm.org/BIBM2026/">IEEE BIBM 2026</a> in Dallas, Texas.
+            <a href="img/ieee-bibm-2026.webp" aria-haspopup="dialog" aria-controls="photo-viewer" aria-label="Photo of Zexuan Meng volunteering at IEEE BIBM 2026">[Photo]</a>
+          </dd>
+          <dt><time datetime="2026-11">Nov 2026</time><span class="news-category" role="img" aria-label="Academic milestone" title="Academic milestone">🎓</span></dt>
+          <dd>I passed my qualifying exam and advanced to PhD candidacy at UNT.</dd>
+          <dt><time datetime="2026-11">Nov 2026</time><span class="news-category" role="img" aria-label="Training" title="Training">📜</span></dt>
+          <dd>
+            I participated in the <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7527500045668126722/">“Zero to Hero” Databricks AI Workshop</a>.
+            <a href="certificates/databricks-ai-workshop-2026.pdf" data-preview="certificates/databricks-ai-workshop-2026.png" aria-haspopup="dialog" aria-controls="photo-viewer" aria-label="Certificate of participation in the Databricks AI Workshop for Zexuan Meng">[Certificate]</a>
+          </dd>
+          <dt><time datetime="2026-10">Oct 2026</time><span class="news-category" role="img" aria-label="Research" title="Research">📄</span></dt>
+          <dd>JCDL 2026 accepted our paper on <a href="https://doi.org/10.1145/3805696.3847300">ROS 2 communication in autonomous vehicles</a>.</dd>
+          <dt><time datetime="2026-09">Sep 2026</time><span class="news-category" role="img" aria-label="Research" title="Research">📄</span></dt>
+          <dd>Our arXiv preprint introduces <a href="https://arxiv.org/abs/2609.29028">RGBD20K</a>, a benchmark for RGB-D semantic segmentation.</dd>
+          <dt><time datetime="2026-07">Jul 2026</time><span class="news-category" role="img" aria-label="Teaching and outreach" title="Teaching and outreach">📚</span></dt>
+          <dd>
+            As a lecturer at UNT’s <a href="https://calendar.unt.edu/event/nexgen-data-leadership-summer-camp">NexGen DATA Leadership</a> summer camp, I taught SQL, deep learning, and generative AI to middle and high school students. I also served as a counselor at <a href="https://calendar.unt.edu/event/storytelling-with-data-summer-camp">Storytelling with Data</a> and <a href="https://calendar.unt.edu/event/working-with-ai-summer-camp">Working with AI</a>.
+            <a href="img/unt-summer-camp-2026-1.jpg" aria-haspopup="dialog" aria-controls="photo-viewer" aria-label="Photos from the 2026 UNT summer camp certificate ceremony">[Photo 1]</a>
+            <a href="img/unt-summer-camp-2026-2.jpg" aria-haspopup="dialog" aria-controls="photo-viewer" aria-label="Photo of a second student receiving a certificate at the 2026 UNT summer camp">[Photo 2]</a>
+          </dd>
+          <dt><time datetime="2026-05">May 2026</time><span class="news-category" role="img" aria-label="Training" title="Training">📜</span></dt>
+          <dd>
+            I completed the <a href="https://cybertraining-llm.com/">NSF CyberTraining summer camp on LLM cybersecurity</a>.
+            <a href="certificates/nsf-cybertraining-2026.png" aria-haspopup="dialog" aria-controls="photo-viewer" aria-label="Certificate of completion of the NSF CyberTraining summer camp on LLM cybersecurity for Zexuan Meng">[Certificate]</a>
+          </dd>
+          <dt><time datetime="2025-06">Jun</time>–<time datetime="2025-07">Jul 2025</time><span class="news-category" role="img" aria-label="Teaching and outreach" title="Teaching and outreach">📚</span></dt>
+          <dd>
+            As a counselor at UNT’s <a href="https://calendar.unt.edu/event/summer-camp-storytelling-with-data">Storytelling with Data</a> and <a href="https://calendar.unt.edu/event/summer-camp-nexgen-data-leadership">NexGen DATA Leadership</a> summer camps, I helped middle and high school students debug Python code and implement machine learning algorithms.
+          </dd>
+          <dt><time datetime="2024-05">May 2024</time><span class="news-category" role="img" aria-label="Conference service" title="Conference service">🤝</span></dt>
+          <dd>
+            I volunteered at <a href="https://www.ieeemobility.org/MOST2024/index.html">IEEE MOST 2024</a> in Denton, Texas.
+            <a href="img/ieee-most-2024.jpg" aria-haspopup="dialog" aria-controls="photo-viewer" aria-label="Photo of Zexuan Meng volunteering at IEEE MOST 2024">[Photo]</a>
+          </dd>
+          <dt><time datetime="2023-10-05">Oct 5, 2023</time><span class="news-category" role="img" aria-label="Research" title="Research">📄</span></dt>
+          <dd>
+            I presented a poster on our <a href="https://doi.org/10.1145/3589132.3625654">dataset of 95.8 million geotagged tweets</a> at <a href="https://research.unt.edu/resources/research-events/research-day.html">UNT’s inaugural University Research Day</a>.
+            <a href="img/unt-research-day-2023.jpg" aria-haspopup="dialog" aria-controls="photo-viewer" aria-label="Photo of Zexuan Meng beside his UNT Geotweet Archive poster at University Research Day 2023">[Photo]</a>
+          </dd>
+        </dl>
+        <button type="button" class="news-toggle" aria-controls="news-list" aria-expanded="false" hidden>Show More</button>
+      </section>
 
-        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
-    <div class="header-wrapper">
-        <div class="header-title">
-            <a href="/" title="Shawn&#39;s Homepage">Home</a>
-        </div>
-        <div class="menu">
-            <div class="menu-inner"><a class="menu-item" href="/categories/" title="Categories of my blogs"> Categories </a><a class="menu-item" href="/posts/" title="Archive of my blogs"> BLOG </a><a class="menu-item" href="/publications/" title="Publications"> Publications </a><a class="menu-item" href="/work/" title="About me"> About </a><span class="menu-item delimiter"></span><a href="javascript:void(0);" class="menu-item theme-switch" title="Switch Theme">
-                    <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
-                </a><a href="javascript:void(0);" class="menu-item language" title="Select Language">
-                    <i class="fa fa-globe" aria-hidden="true"></i>                      
-                    <select class="language-select" id="language-select-desktop" onchange="location = this.value;"><option value="/" selected>English</option><option value="/zh-cn/">简体中文</option></select>
-                </a></div>
-        </div>
+      <section id="publications">
+        <h2>Publications &amp; preprints</h2>
+        <article class="publication">
+          <h3><a href="https://arxiv.org/abs/2609.29028">RGBD20K: A Large-Scale Benchmark for RGB-D Semantic Segmentation</a></h3>
+          <p class="authors">Shaohua Dong*, <strong>Zexuan Meng</strong>*, Haiyan Sun, Bing Fan, Cuicui Zhang, Dylan Joseph, Kewei Sha, Yunhe Feng, Heng Fan <span class="equal">* Equal contribution</span></p>
+          <div class="resources">
+            <span class="venue">arXiv preprint 2026</span>
+            <a href="https://arxiv.org/abs/2609.29028">arXiv</a>
+            <a href="https://arxiv.org/pdf/2609.29028">PDF</a>
+            <a href="https://github.com/ShaohuaDong2021/RGBD20K">Data &amp; models</a>
+            <button type="button" class="cite" aria-expanded="false" aria-controls="dong2026rgbd20k" hidden>BibTeX</button>
+          </div>
+          <div class="citation" id="dong2026rgbd20k" hidden>
+            <button type="button" class="copy" aria-live="polite">Copy</button>
+            <pre><code>@misc{dong2026rgbd20k,
+  title = {{RGBD20K: A Large-Scale Benchmark for RGB-D Semantic Segmentation}},
+  author = {Shaohua Dong and Zexuan Meng and Haiyan Sun and Bing Fan and Cuicui Zhang and Dylan Joseph and Kewei Sha and Yunhe Feng and Heng Fan},
+  year = {2026},
+  eprint = {2609.29028},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2609.29028}
+}</code></pre>
+          </div>
+        </article>
+        <article class="publication">
+          <h3><a href="https://doi.org/10.1145/3805696.3847300">Vulnerabilities of ROS 2 Communication in Autonomous Vehicle Systems</a></h3>
+          <p class="authors">Samantha Gallardo, Omieibi Pollyn, <strong>Zexuan Meng</strong>, Kewei Sha, Clifford Whitworth</p>
+          <div class="resources">
+            <span class="venue">ACM/IEEE JCDL 2026</span>
+            <a href="https://doi.org/10.1145/3805696.3847300">Paper</a>
+            <button type="button" class="cite" aria-expanded="false" aria-controls="gallardo2026ros" hidden>BibTeX</button>
+          </div>
+          <div class="citation" id="gallardo2026ros" hidden>
+            <button type="button" class="copy" aria-live="polite">Copy</button>
+            <pre><code>@inproceedings{gallardo2026ros,
+  title = {{Vulnerabilities of ROS 2 Communication in Autonomous Vehicle Systems}},
+  author = {Samantha Gallardo and Omieibi Pollyn and Zexuan Meng and Kewei Sha and Clifford Whitworth},
+  year = {2026},
+  booktitle = {Proceedings of the ACM/IEEE Joint Conference on Digital Libraries},
+  doi = {10.1145/3805696.3847300}
+}</code></pre>
+          </div>
+        </article>
+        <article class="publication">
+          <h3><a href="https://doi.org/10.1145/3589132.3625654">Data and Resources Paper: A Multi-granularity Decade-Long Geo-Tagged Twitter Dataset for Spatial Computing</a></h3>
+          <p class="authors">Yunhe Feng, <strong>Zexuan Meng</strong>, Colton Clemmer, Heng Fan, Yan Huang</p>
+          <div class="resources">
+            <span class="venue">ACM SIGSPATIAL 2023</span>
+            <a href="https://doi.org/10.1145/3589132.3625654">Paper</a>
+            <a href="https://yunhefeng.me/lab/Publications/material/SIGSPATIAL-2023.pdf">PDF</a>
+            <a href="https://github.com/ResponsibleAILab/unt-geotweet-api">API code</a>
+            <a href="https://github.com/ResponsibleAILab/unt-tweet-rehydration">Tweet rehydration</a>
+            <a href="https://github.com/ResponsibleAILab/Geo-Aware-LLM">Geo-Aware LLM</a>
+            <button type="button" class="cite" aria-expanded="false" aria-controls="feng2023twitter" hidden>BibTeX</button>
+          </div>
+          <div class="citation" id="feng2023twitter" hidden>
+            <button type="button" class="copy" aria-live="polite">Copy</button>
+            <pre><code>@inproceedings{feng2023twitter,
+  title = {{Data and Resources Paper: A Multi-granularity Decade-Long Geo-Tagged Twitter Dataset for Spatial Computing}},
+  author = {Yunhe Feng and Zexuan Meng and Colton Clemmer and Heng Fan and Yan Huang},
+  year = {2023},
+  booktitle = {Proceedings of the 31st ACM International Conference on Advances in Geographic Information Systems},
+  doi = {10.1145/3589132.3625654}
+}</code></pre>
+          </div>
+        </article>
+      </section>
+      <footer><span>© 2026 Zexuan Meng</span><a href="#top">Back to top ↑</a></footer>
+    </main>
+  </div>
+  <dialog id="photo-viewer" aria-label="News photos and certificates">
+    <form method="dialog">
+      <button type="submit" aria-label="Close viewer" autofocus>×</button>
+    </form>
+    <div class="viewer-controls" hidden>
+      <button type="button" aria-label="Previous photo">‹</button>
+      <span aria-live="polite"></span>
+      <button type="button" aria-label="Next photo">›</button>
     </div>
-</header><header class="mobile" id="header-mobile">
-    <div class="header-container">
-        <div class="header-wrapper">
-            <div class="header-title">
-                <a href="/" title="Shawn&#39;s Homepage">Home</a>
-            </div>
-            <div class="menu-toggle" id="menu-toggle-mobile">
-                <span></span><span></span><span></span>
-            </div>
-        </div>
-        <div class="menu" id="menu-mobile"><a class="menu-item" href="/categories/" title="Categories of my blogs">Categories</a><a class="menu-item" href="/posts/" title="Archive of my blogs">BLOG</a><a class="menu-item" href="/publications/" title="Publications">Publications</a><a class="menu-item" href="/work/" title="About me">About</a><a href="javascript:void(0);" class="menu-item theme-switch" title="Switch Theme">
-                <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
-            </a><a href="javascript:void(0);" class="menu-item" title="Select Language">
-                    <i class="fa fa-globe fa-fw" aria-hidden="true"></i>
-                    <select class="language-select" onchange="location = this.value;"><option value="/" selected>English</option><option value="/zh-cn/">简体中文</option></select>
-                </a></div>
-    </div>
-</header><main class="main">
-                <div class="container"><div class="page home" data-home="posts"><div class="home-profile"><div class="home-avatar"><a href="/categories/" title="Categories of my blogs"><img
-        class="lazyload"
-        src="/svg/loading.min.svg"
-        data-src="/img/avatar.jpg"
-        data-srcset="/img/avatar.jpg, /img/avatar.jpg 1.5x, /img/avatar.jpg 2x"
-        data-sizes="auto"
-        alt="/img/avatar.jpg"
-        title="/img/avatar.jpg" /></a></div><div class="home-subtitle"><div id="id-1" class="typeit"></div></div><div class="links"><a href="https://github.com//ShawnMenz" title="GitHub" target="_blank" rel="noopener noreffer me"><i class="fab fa-github fa-fw" aria-hidden="true"></i></a><a href="https://linkedin.com/in//zexuan-meng-a2610822b/" title="LinkedIn" target="_blank" rel="noopener noreffer me"><i class="fab fa-linkedin fa-fw" aria-hidden="true"></i></a><a href="https://scholar.google.com/citations?https://scholar.google.com/citations?user=C9Yp0SYAAAAJ&amp;hl=en" title="Google Scholar" target="_blank" rel="noopener noreffer me"><i data-svg-src="https://cdn.jsdelivr.net/npm/simple-icons@7.3.0/icons/googlescholar.svg" aria-hidden="true"></i></a><a href="mailto:mr.zexuan.meng@gmail.com" title="Email" rel="me"><i class="far fa-envelope fa-fw" aria-hidden="true"></i></a></div></div>
-<article class="single summary" itemscope itemtype="http://schema.org/Article"><h1 class="single-title" itemprop="name headline">
-        <a href="/posts/hostllmlocal/">Host open-source LLMs on local machines</a>
-    </h1><div class="post-meta"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Zexuan Meng</a></span>&nbsp;<span class="post-publish">published on <time datetime="02-12-2024">02-12-2024</time></span>&nbsp;<span class="post-category">included in <a href="/categories/large-language-model/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>Large Language Model</a></span></div><div class="content">This note demonstrates how to initiate an endpoint with FastChat for local LLM application in AutoGen.
-We only use FastChat here for hosting LLMs. However, it could also be used for training, and evaluating LLMs.
-Preparation Install FastChat with pip.
-pip3 install &#34;fschat[model_worker,webui]&#34; Some tutorials also recommend to clone FastChat from github, but it seems not work for me. After cloning the repository, I cannot start the server (controller).
-Now create a directory for your project and download the model checkpoint or import from Hugging Face.</div><div class="post-footer">
-        <a href="/posts/hostllmlocal/">Read More</a></div>
-</article><article class="single summary" itemscope itemtype="http://schema.org/Article"><h1 class="single-title" itemprop="name headline">
-        <a href="/posts/ft/">Fine-Tuning LLMs</a>
-    </h1><div class="post-meta"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Zexuan Meng</a></span>&nbsp;<span class="post-publish">published on <time datetime="01-03-2024">01-03-2024</time></span>&nbsp;<span class="post-category">included in <a href="/categories/large-language-model/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>Large Language Model</a></span></div><div class="content">What is Fine-tuning? Fine-tuning is taking a pre-trained model and training at least one internal model parameter (i.e. weight). In the context of LLMs, Fine-tuning means transforming a general-purpose base model into a specialized model for a particular use case.
-Why Fine-tune? Generally, a smaller (fine-tuned) model can often outperform larger (more expensive) models on the set of tasks on which it was trained.
-How to Fine-tune? Self-supervised Learning Self-supervised learning consists of training a model based on the inherent structure of the training data.</div><div class="post-footer">
-        <a href="/posts/ft/">Read More</a></div>
-</article><article class="single summary" itemscope itemtype="http://schema.org/Article"><h1 class="single-title" itemprop="name headline">
-        <a href="/posts/llm/">A Brief Introduction of LLM</a>
-    </h1><div class="post-meta"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Zexuan Meng</a></span>&nbsp;<span class="post-publish">published on <time datetime="01-02-2024">01-02-2024</time></span>&nbsp;<span class="post-category">included in <a href="/categories/large-language-model/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>Large Language Model</a></span></div><div class="content">What is an LLM? LLM is short for Large Language Model. All the LLMs are language models, but not all language models are LLMs. The distinctions between large and &lsquo;regular&rsquo; are 2 key properties, quantitatively and quanlitatively. Quantitatively means the number of parameters used in the model is pretty large. Qualitatively means that when a language model becomes large, something remarkble will happen.
-Zero-shot Learning This terminology means that the model can perform a task even if it has not been explicitly trained to do it.</div><div class="post-footer">
-        <a href="/posts/llm/">Read More</a></div>
-</article><article class="single summary" itemscope itemtype="http://schema.org/Article"><h1 class="single-title" itemprop="name headline">
-        <a href="/posts/docker/">Docker</a>
-    </h1><div class="post-meta"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Zexuan Meng</a></span>&nbsp;<span class="post-publish">published on <time datetime="12-09-2023">12-09-2023</time></span>&nbsp;<span class="post-category">included in <a href="/categories/container/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>Container</a></span></div><div class="content">An Introduction In the past, transitioning a software application from code to production was a painfully slow process. Developers often struggled with the tedious task of managing dependencies while setting up their test and production environments. Docker, a type of container technology, emerged as a solution to alleviate this pain.
-From Bare Metal to Docker Bare Metal: The applications ran directly on the physical server (Bare Metal). Teams purchased, racked, stacked, powered on, and configured every new machine.</div><div class="post-footer">
-        <a href="/posts/docker/">Read More</a></div>
-</article><article class="single summary" itemscope itemtype="http://schema.org/Article"><h1 class="single-title" itemprop="name headline">
-        <a href="/posts/uxdesign/">A Brief Introduction of UX Design</a>
-    </h1><div class="post-meta"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Zexuan Meng</a></span>&nbsp;<span class="post-publish">published on <time datetime="11-13-2022">11-13-2022</time></span>&nbsp;<span class="post-category">included in <a href="/categories/others/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>Others</a></span></div><div class="content">The basics of user experience design Definitions User experience: How a person, the user, feels about interacting with, or experiencing, a product.
-Product: A good, service or feature.
-Characteristics of a good user experience Primary characteristics
-usable Equitable enjoyable useful User experience career Interaction designer: Interaction designers focus on designing the experience of a product and how it functions. Visual designer: Visual designers focus on how a product or technology looks.</div><div class="post-footer">
-        <a href="/posts/uxdesign/">Read More</a></div>
-</article><ul class="pagination"><li class="page-item active">
-                    <span class="page-link">
-                        <a href="/">1</a>
-                    </span>
-                </li><li class="page-item ">
-                    <span class="page-link">
-                        <a href="/page/2/">2</a>
-                    </span>
-                </li></ul></div></div>
-            </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line">Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.120.3">Hugo</a> | Theme - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 0.2.11"><i class="far fa-kiss-wink-heart fa-fw" aria-hidden="true"></i> LoveIt</a>
-                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2022 - 2024</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank">Zexuan Meng</a></span></div>
-        </div>
-    </footer></div>
-
-        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="Back to Top">
-                <i class="fas fa-arrow-up fa-fw" aria-hidden="true"></i>
-            </a><a href="#" id="view-comments" class="fixed-button" title="View Comments">
-                <i class="fas fa-comment fa-fw" aria-hidden="true"></i>
-            </a>
-        </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css"><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/typeit@8.6.0/dist/index.umd.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/contrib/auto-render.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/contrib/copy-tex.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/contrib/mhchem.min.js"></script><script type="text/javascript">window.config={"code":{"copyTitle":"Copy to clipboard","maxShownLines":50},"data":{"id-1":"Learn and Note"},"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false},"typeit":{"cursorChar":"|","cursorSpeed":1000,"data":{"id-1":["id-1"]},"duration":-1,"speed":100}};</script><script type="text/javascript" src="/js/theme.min.js"></script></body>
+    <a class="viewer-pdf" target="_blank" rel="noopener" hidden>Open PDF ↗</a>
+  </dialog>
+</body>
 </html>
