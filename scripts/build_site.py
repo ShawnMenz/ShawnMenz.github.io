@@ -1,8 +1,10 @@
 """Build the static homepage and Markdown posts for GitHub Pages or local preview."""
 
 import argparse
+from collections import Counter
 from datetime import datetime
-from html import escape
+from html import escape, unescape
+import json
 from pathlib import Path
 import re
 import shutil
@@ -36,29 +38,56 @@ def published(source):
 
 
 def render(source):
-    text = source.read_text(encoding="utf-8-sig").strip()
-    first, _, body = text.partition("\n")
-    if first.startswith("# ") and first[2:].strip():
-        title = first[2:].strip()
-    else:
-        title = DATE_PREFIX.sub("", source.stem).replace("-", " ").replace("_", " ")
-        body = text
-
+    # Let Pandoc parse YAML and derive outline links from the same headings as the body.
     result = subprocess.run(
         ["pandoc", "--from=gfm+tex_math_dollars-raw_html", "--to=html5",
          "--lua-filter", str(ROOT / "scripts/post_links.lua"),
-         "--mathml", "--shift-heading-level-by=1", "--id-prefix=post-",
+         "--template", str(ROOT / "scripts/post.html"), "--metadata=pagetitle:Blog",
+         "--toc", "--toc-depth=3", "--mathml", "--id-prefix=post-",
          "--wrap=none", "--no-highlight"],
-        input=body, text=True, encoding="utf-8", stdout=subprocess.PIPE, check=True,
+        input=source.read_text(encoding="utf-8-sig").lstrip(),
+        text=True, encoding="utf-8", stdout=subprocess.PIPE, check=True,
     )
-    return escape(title), result.stdout
+    metadata, content = result.stdout.split("<!-- outline -->", 1)
+    outline, body = content.split("<!-- body -->", 1)
+    meta = json.loads(metadata)
+    title = unescape(meta.get("title", "")).strip()
+    if not title:
+        title = DATE_PREFIX.sub("", source.stem).replace("-", " ").replace("_", " ")
+    names = [" ".join(unescape(c).split()) for c in meta.get("categories", [])]
+    return escape(title), [name for name in names if name] or ["General"], outline.strip(), body.strip()
+
+
+def category_url(name):
+    return "./index.html?category=" + quote(name, safe="") if name else "./index.html"
+
+
+def category_menu(counts, total):
+    def item(name, count):
+        current = ' aria-current="true"' if not name else ''
+        return (f'<a href="{category_url(name)}" data-category="{escape(name)}"{current}>'
+                f'<span>{escape(name) or "All"}</span><span class="count">{count}</span></a>')
+
+    links = [item("", total)] + [item(name, counts[name]) for name in sorted(counts, key=str.casefold)]
+    return ('<nav class="categories" aria-label="Categories"><h2>Categories</h2>\n'
+            + "\n".join(links) + '\n</nav>')
+
+
+def article_menu(outline):
+    back = '<a class="back-blog" href="./index.html">← Blog</a>'
+    if not outline:
+        return back
+    return (back + '<details class="outline" open><summary>On this page</summary>'
+            f'<nav aria-label="On this page">{outline}</nav></details>')
 
 
 def build(out):
     # Only copy public site files. Never package the checkout or Markdown sources.
     template = BLOG.read_text(encoding="utf-8")
-    head, rest = template.split("<!-- blog:start -->")
-    _, foot = rest.split("<!-- blog:end -->")
+    head, rest = template.split("<!-- sidebar:start -->")
+    _, rest = rest.split("<!-- sidebar:end -->")
+    middle, rest = rest.split("<!-- blog:start -->")
+    empty, foot = rest.split("<!-- blog:end -->")
     for name in ("index.html", "404.html", "CV.pdf", "cv", "publications", "work",
                  "assets", "certificates", "img"):
         source = ROOT / name
@@ -68,7 +97,6 @@ def build(out):
             shutil.copyfile(source, out / name)
 
     (out / "blog").mkdir()
-    shutil.copyfile(BLOG, out / "blog/index.html")
     for asset in BLOG.parent.rglob("*"):
         relative = asset.relative_to(ROOT)
         if any(part.startswith(".") for part in relative.parts):
@@ -78,29 +106,42 @@ def build(out):
             shutil.copyfile(asset, out / relative)
 
     entries = []
+    labels = {}
+    counts = Counter()
     for source in sorted(BLOG.parent.iterdir()):
         if not source.is_file() or source.suffix.lower() != ".md" or source.name.startswith((".", "_")):
             continue
         path = source.relative_to(ROOT).with_suffix(".html")
         if path.name.lower() == "index.html" or (out / path).exists():
             raise ValueError(f"Choose a different filename for {source.name}. {path} already exists.")
-        title, body = render(source)
+        title, names, outline, body = render(source)
+        # Keep one display spelling and count a note only once in each category.
+        categories = list(dict.fromkeys(labels.setdefault(name.casefold(), name) for name in names))
+        counts.update(categories)
+        topics = " ".join(
+            f'<a data-category="{escape(name)}" href="{category_url(name)}">{escape(name)}</a>'
+            for name in categories
+        )
         when = published(source)
         date = f'<time datetime="{when.date()}">{when:%b} {when.day}, {when.year}</time>'
-        url = quote(path.as_posix())
-        entries.append((when, f'<li>{date}<a href="{quote(path.name)}">{title}</a></li>'))
+        row = (f'<li><a class="post-title" href="{quote(path.name)}">{title}</a>'
+               f'{date}<div class="topics">{topics}</div></li>')
+        entries.append((when, row))
 
-        header = (head.replace(BASE + "blog/", BASE + url)
+        header = (head.replace(BASE + "blog/", BASE + quote(path.as_posix()))
                   .replace('content="Research notes by Zexuan Meng."', f'content="{title} by Zexuan Meng."')
                   .replace("<title>Blog ·", f"<title>{title} ·"))
-        article = (f'<article class="post">\n<h2>{title}</h2>\n{date}\n{body}</article>\n'
-                   '<p class="post-back"><a href="./index.html">← All posts</a></p>')
-        (out / path).write_text(header + article + foot, encoding="utf-8")
+        article = (f'<article class="post">\n<h1>{title}</h1>\n'
+                   f'<div class="post-meta">{date}<div class="topics">{topics}</div></div>\n'
+                   f'{body}\n</article>')
+        (out / path).write_text(header + article_menu(outline) + middle + article + foot, encoding="utf-8")
 
+    listing = empty
     if entries:
         rows = "\n".join(row for _, row in sorted(entries, key=lambda item: item[0], reverse=True))
-        listing = f'<h2>Blog</h2>\n<ul class="post-list">\n{rows}\n</ul>'
-        (out / "blog/index.html").write_text(head + listing + foot, encoding="utf-8")
+        listing = f'<h1>Blog</h1>\n<ul class="post-list" aria-live="polite">\n{rows}\n</ul>'
+    sidebar = category_menu(counts, len(entries))
+    (out / "blog/index.html").write_text(head + sidebar + middle + listing + foot, encoding="utf-8")
     return len(entries)
 
 

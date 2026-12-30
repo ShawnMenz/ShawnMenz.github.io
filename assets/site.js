@@ -145,3 +145,63 @@ for (const toggle of document.querySelectorAll('.cite')) {
     setTimeout(() => { copy.textContent = 'Copy'; }, 2400);
   });
 }
+
+// Each page owns a sidebar. Filters and section anchors keep the same one.
+const sidebar = document.querySelector('.layout > aside');
+if (sidebar?.animate) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const pagePath = url => url.pathname.replace(/\/index\.html$/, '/');
+  const currentPage = pagePath(location);
+  let leaving;
+
+  function changesSidebar(link) {
+    if (link.protocol !== location.protocol || link.origin !== location.origin) return false;
+    const destination = pagePath(link);
+    return destination !== currentPage && (destination.endsWith('/') || destination.endsWith('.html'));
+  }
+
+  function fadeSidebar(direction) {
+    const entering = direction === 'in';
+    const hidden = { opacity: 0 };
+    if (!reduced.matches) hidden.transform = 'translateX(var(--sidebar-offset, -2rem))';
+    const visible = { opacity: 1, transform: 'none' };
+    const durations = reduced.matches ? { in: 220, out: 160 } : { in: 520, out: 360 };
+    if (!entering) {
+      // A second navigation can start while the sidebar is still fading in.
+      const style = getComputedStyle(sidebar);
+      visible.opacity = style.opacity;
+      visible.transform = style.transform;
+    }
+    return sidebar.animate(entering ? [hidden, visible] : [visible, hidden], {
+      duration: durations[direction],
+      easing: 'ease-in-out',
+      fill: entering ? 'none' : 'forwards',
+    });
+  }
+
+  fadeSidebar('in');
+  window.addEventListener('pageshow', event => {
+    // Back/Forward can restore the outgoing animation in its final frame.
+    if (!event.persisted) return;
+    leaving?.cancel();
+    leaving = null;
+    fadeSidebar('in');
+  });
+
+  // Listen after local handlers (e.g. category filters) have handled their clicks.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.altKey || event.shiftKey || link.target || link.hasAttribute('download')) return;
+    if (!changesSidebar(link)) return;
+
+    const bounds = sidebar.getBoundingClientRect();
+    if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
+
+    event.preventDefault();
+    if (leaving) return;
+    const destination = link.href;
+    leaving = fadeSidebar('out');
+    leaving.onfinish = () => location.assign(destination);
+  });
+}

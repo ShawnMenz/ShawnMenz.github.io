@@ -1,0 +1,130 @@
+.blog-sidebar {
+  grid-area: profile;
+  position: sticky;
+  top: 1rem;
+  min-width: 0;
+  align-self: start;
+  font-size: .925rem;
+  overflow-wrap: anywhere;
+}
+.blog h1 { font-size: 2rem; text-wrap: balance; overflow-wrap: anywhere }
+.blog time { color: var(--subtle); font-size: .875rem; font-variant-numeric: tabular-nums }
+.blog .empty { color: var(--subtle); margin-top: 1.4rem }
+
+.categories { margin-top: 5.3rem; max-height: calc(100dvh - 7rem); overflow-y: auto; padding: .25rem }
+.categories h2 { font-size: 1.45rem; margin: 0 0 1.25rem; letter-spacing: -.02em }
+.categories a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: .75rem;
+  padding: .5rem .85rem;
+  color: var(--body);
+  border-left: 1px solid var(--line);
+}
+.categories .count { color: var(--subtle); font-size: .82rem; font-variant-numeric: tabular-nums }
+.categories a:hover, .outline nav a:hover { color: var(--link); text-decoration: none; background: var(--panel) }
+.categories a[aria-current], .outline nav a[aria-current] {
+  border-color: var(--link);
+  box-shadow: inset 1px 0 var(--link);
+  color: var(--link);
+  font-weight: 600;
+}
+.categories a[aria-current] { background: var(--panel) }
+.categories a[aria-current] .count { color: inherit }
+.post-list { list-style: none; padding: 0; margin-top: 1rem }
+.post-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .25rem 1.25rem;
+  align-items: baseline;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+.post-title { justify-self: start; font-weight: 600; font-size: 1.13rem; line-height: 1.35; color: var(--ink); overflow-wrap: anywhere }
+.post-title:hover { color: var(--link) }
+.topics { display: flex; gap: .2rem .85rem; flex-wrap: wrap; font-size: .86rem; overflow-wrap: anywhere }
+.post-list .topics { grid-column: 1 / -1 }
+
+/* Keep the article column wide enough for code, equations and tables. */
+@media (min-width: 811px) {
+  .blog-layout:has(.post) {
+    width: min(70rem, 92%);
+    grid-template-columns: clamp(10.5rem, 16vw, 12rem) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4.5vw, 4rem);
+  }
+}
+.back-blog { display: inline-flex; align-items: center; min-height: 3.3rem }
+.outline { margin-top: 2rem }
+.outline::details-content { opacity: 0 }
+.outline[open]::details-content { opacity: 1 }
+/* A chapter link must close the mobile menu before the browser measures its target. */
+.outline[open]::details-content, .outline:has(> summary:focus)::details-content {
+  transition: opacity .2s ease-in-out, content-visibility .2s allow-discrete;
+}
+.outline summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1em;
+  color: var(--ink); font-weight: 600; cursor: pointer; list-style: none;
+  padding: .3rem .25rem .3rem 0;
+}
+.outline summary::-webkit-details-marker { display: none }
+.outline summary::after {
+  content: ""; width: .45em; height: .45em; border: solid var(--subtle); border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.12em) rotate(45deg);
+}
+.outline[open] summary::after { transform: translateY(.1em) rotate(225deg) }
+.outline nav { margin-top: .55rem; max-height: calc(100dvh - 11rem); overflow-y: auto; overscroll-behavior: contain; font-size: .84rem }
+.outline ul { list-style: none; padding: 0 }
+.outline nav a { display: block; line-height: 1.4; padding: .37rem .4rem .37rem .8rem; border-left: 1px solid var(--line); color: var(--subtle) }
+.outline ul ul a { padding-left: 1.65rem; font-size: .8rem }
+.outline nav a:focus-visible { outline-offset: -2px }
+
+.post { overflow-wrap: anywhere; line-height: 1.7 }
+.post h1 { font-size: clamp(2rem, 3.2vw, 2.55rem) }
+.post-meta { display: flex; align-items: baseline; gap: .25rem 1rem; flex-wrap: wrap; margin: .6rem 0 1.6rem }
+.post :is(h2,h3,h4,h5,h6) { margin: 1.75rem 0 .65rem; line-height: 1.3; color: var(--ink) }
+.post :is(h2,h3):target { color: var(--link) }
+.post h2 { font-size: 1.55rem; letter-spacing: -.02em }
+.post h3 { font-size: 1.13rem }
+.post :is(ul, ol) { padding-left: 1.6em; margin-block: .85rem }
+.post li :is(ul, ol) { margin-block: 0 }
+.post img { max-width: 100%; height: auto }
+.post pre { overflow: auto; background: var(--panel); border-radius: .35rem; padding: 1rem; margin-block: 1rem; line-height: 1.55 }
+.post code { font: .9em ui-monospace, Menlo, Consolas, monospace }
+.post :not(pre) > code { background: var(--panel); padding: .1em .25em; border-radius: .2em }
+.post table { display: block; overflow: auto; border-collapse: collapse; margin-block: 1rem; font-size: .93rem; line-height: 1.55 }
+.post :is(th,td) { padding: .5rem .75rem; border: 1px solid var(--line); overflow-wrap: normal }
+.post th { color: var(--ink); text-align: left; background: var(--panel) }
+.post td code { white-space: nowrap }
+.post blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid var(--line) }
+.post math[display="block"] { display: block math; overflow: auto }
+
+@media (max-width: 810px) {
+  .blog-sidebar { position: static }
+  .categories { display: flex; flex-wrap: wrap; gap: .25rem .45rem; margin: 1rem -.25rem 0; max-height: none; overflow: visible }
+  .categories h2 { flex-basis: 100%; font-size: 1.15rem; margin: 0 0 .35rem }
+  .categories a { border: none; padding: .45rem .65rem; gap: .45rem; border-radius: .25rem }
+  .categories a[aria-current] { box-shadow: inset 0 -2px var(--link) }
+  .blog-sidebar:has(.back-blog) {
+    position: sticky; top: 3.35rem; z-index: 4;
+    min-height: 2.9rem; background: var(--paper); border-bottom: 1px solid var(--line);
+  }
+  .back-blog { position: absolute; left: 0; top: 0; min-height: 2.9rem }
+  .outline { margin: 0 }
+  .outline summary { min-height: 2.9rem; width: max-content; margin-left: auto }
+  .outline nav { max-height: 45dvh; padding-bottom: .65rem; margin-top: 0 }
+  .outline nav a { padding-block: .55rem; font-size: .92rem }
+  html:has(.outline) { scroll-padding-top: 7.5rem }
+}
+@media (max-width: 570px) {
+  .blog-sidebar:has(.back-blog) { top: 3.55rem }
+  .post-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .9rem }
+  .post-title { flex-basis: 100% }
+  .post table { font-size: .89rem }
+  .post :is(th,td) { padding: .45rem .4rem }
+  .post td code { white-space: pre-wrap }
+}
+@media (max-width: 350px) {
+  .post :is(th,td) { padding-inline: .25rem }
+  .post table { font-size: .84rem }
+}
